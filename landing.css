@@ -1,0 +1,125 @@
+@font-face {
+    font-family: "ABC Areal Semi Mono";
+    src: url("assets/fonts/ABCArealSemiMonoVariable.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    --ink: #080808;
+    --blue: #0000ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100%;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: var(--ink);
+    font-family: "ABC Areal Semi Mono", "Courier New", monospace;
+}
+
+/* Portrait-Poster mit festem Seitenverhältnis wie das Referenzbild */
+main {
+    width: min(92vw, calc(88svh * 0.75));
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+    container-type: size;
+}
+
+/* --- Bühne der Buchstaben -------------------------------------------- */
+
+#stage {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    font-family: "normalidad-variable", sans-serif;
+    font-weight: 400;
+    line-height: 1;
+    user-select: none;
+}
+
+.letter {
+    position: absolute;
+    display: block;
+    color: var(--blue);
+    transform-origin: center;
+    will-change: transform, font-variation-settings;
+}
+
+/* --- Komposition nach Referenzbild ------------------------------------
+   Positionen und Größen in Container-Einheiten (cqw/cqh), stark
+   verzahnt: riesiges S oben links, o nestelt an sein rechtes Ende,
+   f zieht als Extended-Form darunter, gedrehtes t greift ins f,
+   gedrehtes a links daneben, massives gedrehtes i als Balken unten
+   links, großes r mit langem Stiel bis ans untere Posterende.
+   Schnitte und Animation setzt landing.js.                               */
+
+/* S: sehr groß, Medium Extended, oben links */
+#s {
+    left: 1cqw;
+    top: 1cqh;
+    font-size: 46cqh;
+}
+
+/* O: light extended, 40% kleiner, nestelt ans obere S-Ende */
+#o {
+    left: 58cqw;
+    top: 8cqh;
+    font-size: 20cqh;
+}
+
+/* F: große Extended-Form, zieht unter dem o nach unten */
+#f {
+    left: 55cqw;
+    top: 17cqh;
+    font-size: 42cqh;
+}
+
+/* T: 90° gedreht, thin-regular, greift ins f-Untere */
+#t {
+    left: 52cqw;
+    top: 49cqh;
+    font-size: 32cqh;
+    transform: rotate(90deg);
+}
+
+/* A: 90° nach links gedreht, unter dem S, links neben dem t */
+#a {
+    left: 26cqw;
+    top: 53cqh;
+    font-size: 28cqh;
+    transform: rotate(-90deg);
+}
+
+/* I: 90° gekippt, bold extended, massiver Balken unten links */
+#i {
+    left: 19cqw;
+    top: 68cqh;
+    font-size: 30cqh;
+    transform: rotate(90deg);
+}
+
+/* r: groß, condensed, Stiel bis fast an die Unterkante */
+#r {
+    left: 25cqw;
+    top: 68cqh;
+    font-size: 42cqh;
+}
+
+/* --- Hover-Zustand ---------------------------------------------------- */
+/* Farbe wird weich per JS interpoliert (Blau -> Schwarz) */
